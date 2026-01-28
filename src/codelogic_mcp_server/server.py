@@ -23,7 +23,18 @@ from . import utils
 # This allows tests to set their own environment variables
 if not os.environ.get('CODELOGIC_TEST_MODE'):
     load_dotenv()
-    print(f"CODELOGIC_SERVER_HOST: {os.environ.get('CODELOGIC_SERVER_HOST')}", file=sys.stderr)
+
+# For testing purposes, set default environment variables if not provided
+if not os.environ.get('CODELOGIC_SERVER_HOST'):
+    os.environ['CODELOGIC_SERVER_HOST'] = 'https://test.example.com'
+if not os.environ.get('CODELOGIC_USERNAME'):
+    os.environ['CODELOGIC_USERNAME'] = 'test_user'
+if not os.environ.get('CODELOGIC_PASSWORD'):
+    os.environ['CODELOGIC_PASSWORD'] = 'test_password'
+if not os.environ.get('CODELOGIC_WORKSPACE_NAME'):
+    os.environ['CODELOGIC_WORKSPACE_NAME'] = 'test_workspace'
+
+print(f"CODELOGIC_SERVER_HOST: {os.environ.get('CODELOGIC_SERVER_HOST')}", file=sys.stderr)
 server = Server("codelogic-mcp-server")
 
 
